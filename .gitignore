@@ -1,0 +1,16 @@
+__pycache__/
+.venv/
+.env
+*.ckpt
+*.npz
+*.npy
+*.pt
+*.mov
+*.MOV
+*.mp4
+*.png
+*.jpg
+*.zip
+work/
+walk-input/
+results/

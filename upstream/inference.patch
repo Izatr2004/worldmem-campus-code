@@ -1,0 +1,38 @@
+--- a/algorithms/worldmem/__init__.py
++++ b/algorithms/worldmem/__init__.py
+@@ -1,2 +1 @@
+ from .df_video import WorldMemMinecraft
+-from .pose_prediction import PosePrediction
+\ No newline at end of file
+--- a/algorithms/worldmem/df_base.py
++++ b/algorithms/worldmem/df_base.py
+@@ -17,3 +17,12 @@
+-from lightning.pytorch.utilities.types import STEP_OUTPUT
+-
+-from algorithms.common.base_pytorch_algo import BasePytorchAlgo
++from typing import Any as STEP_OUTPUT
++
++class BasePytorchAlgo(torch.nn.Module):
++    def __init__(self, cfg):
++        super().__init__()
++        self.cfg = cfg
++        self._build_model()
++
++    @property
++    def device(self):
++        return next(self.parameters()).device
++
+--- a/algorithms/worldmem/df_video.py
++++ b/algorithms/worldmem/df_video.py
+@@ -14,5 +14,3 @@
+-from lightning.pytorch.utilities.types import STEP_OUTPUT
+-from algorithms.common.metrics import (
+-    LearnedPerceptualImagePatchSimilarity,
+-)
+-from utils.logging_utils import log_video, get_validation_metrics_for_videos
++from typing import Any as STEP_OUTPUT
++
++
+@@ -379 +377 @@
+-        self.validation_lpips_model = LearnedPerceptualImagePatchSimilarity()
++
